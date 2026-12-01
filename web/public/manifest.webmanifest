@@ -1,0 +1,2 @@
+{ "name": "Patrika IAS", "short_name": "Patrika", "start_url": "/", "display": "standalone", "background_color": "#EAF0E3", "theme_color": "#E4D7B4",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

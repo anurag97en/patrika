@@ -1,0 +1,39 @@
+{
+  "name": "patrika-ias",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm --prefix web install --no-audit --no-fund && npm --prefix web run build",
+    "dev": "npx -y concurrently -n api,web -c yellow,cyan \"node --watch --env-file-if-exists=.env server/src/local.js\" \"npm --prefix web run dev\"",
+    "start": "node --env-file-if-exists=.env server/src/local.js",
+    "seed": "node --env-file-if-exists=.env server/src/seed-cli.js",
+    "ingest": "node --env-file-if-exists=.env server/src/ingest/run.js",
+    "import:pyq": "node --env-file-if-exists=.env server/src/import-pyq.js",
+    "telegram:login": "node --env-file-if-exists=.env server/src/telegram/login.js --print",
+    "telegram:run": "node --env-file-if-exists=.env server/src/telegram/ingest.js"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.5.0",
+    "@netlify/blobs": "^10.0.0",
+    "@netlify/database": "^2.0.4",
+    "@netlify/functions": "^4.0.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsdom": "^25.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "4.10.38",
+    "pg": "^8.13.1",
+    "rss-parser": "^3.13.0",
+    "serverless-http": "^3.2.0",
+    "telegram": "2.26.16"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "input": "^1.0.1"
+  }
+}
